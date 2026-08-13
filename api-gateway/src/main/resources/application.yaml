@@ -1,0 +1,39 @@
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: auth-service-route
+              uri: http://${AUTH_SERVICE_HOST:auth-service}:${AUTH_SERVICE_PORT:4005}
+              predicates:
+                - Path=/auth/**
+              filters:
+                - StripPrefix=1
+
+            - id: patient-service-route
+              uri: http://${PATIENT_SERVICE_HOST:patient-service}:${PATIENT_SERVICE_PORT:4000}
+              predicates:
+                - Path=/api/patients,/api/patients/**
+              filters:
+                - StripPrefix=1
+                - JwtValidation
+
+            - id: api-docs-patient-route
+              uri: http://${PATIENT_SERVICE_HOST:patient-service}:${PATIENT_SERVICE_PORT:4000}
+              predicates:
+                - Path=/api-docs/patients
+              filters:
+                - RewritePath=/api-docs/patients,/v3/api-docs
+
+            - id: api-docs-auth-route
+              uri: http://${AUTH_SERVICE_HOST:auth-service}:${AUTH_SERVICE_PORT:4005}
+              predicates:
+                - Path=/api-docs/auth
+              filters:
+                - RewritePath=/api-docs/auth,/v3/api-docs
+
+server:
+  port: 4004

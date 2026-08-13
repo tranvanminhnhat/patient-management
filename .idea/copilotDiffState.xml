@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CopilotDiffPersistence">
+    <option name="pendingDiffs">
+      <map>
+        <entry key="/application (snapshot).yaml">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="/application (snapshot).yaml" />
+              <option name="originalContent" value="spring:&#10;  application:&#10;    name: api-gateway&#10;  cloud:&#10;    gateway:&#10;      server:&#10;        webflux:&#10;          routes:&#10;            - id: auth-service-route&#10;              uri: http://${AUTH_SERVICE_HOST:auth-service}:${AUTH_SERVICE_PORT:4005}&#10;              predicates:&#10;                - Path=/auth/**&#10;              filters:&#10;                - StripPrefix=1&#10;                - JwtValidation&#10;&#10;&#10;            - id: patient-service-route&#10;              uri: http://${PATIENT_SERVICE_HOST:patient-service}:${PATIENT_SERVICE_PORT:4000}&#10;              predicates:&#10;                - Path=/api/patients,/api/patients/**&#10;              filters:&#10;                - StripPrefix=1&#10;&#10;            - id: api-docs-patient-route&#10;              uri: http://${PATIENT_SERVICE_HOST:patient-service}:${PATIENT_SERVICE_PORT:4000}&#10;              predicates:&#10;                - Path=/api-docs/patients&#10;              filters:&#10;                - RewritePath=/api-docs/patients,/v3/api-docs&#10;&#10;            - id: api-docs-auth-route&#10;              uri: http://${AUTH_SERVICE_HOST:auth-service}:${AUTH_SERVICE_PORT:4005}&#10;              predicates:&#10;                - Path=/api-docs/auth&#10;              filters:&#10;                - RewritePath=/api-docs/auth,/v3/api-docs&#10;&#10;server:&#10;  port: 4004&#10;" />
+              <option name="updatedContent" value="spring:&#10;  application:&#10;    name: api-gateway&#10;  cloud:&#10;    gateway:&#10;      server:&#10;        webflux:&#10;          routes:&#10;            - id: auth-service-route&#10;              uri: http://${AUTH_SERVICE_HOST:auth-service}:${AUTH_SERVICE_PORT:4005}&#10;              predicates:&#10;                - Path=/auth/**&#10;              filters:&#10;                - StripPrefix=1&#10;&#10;            - id: patient-service-route&#10;              uri: http://${PATIENT_SERVICE_HOST:patient-service}:${PATIENT_SERVICE_PORT:4000}&#10;              predicates:&#10;                - Path=/api/patients,/api/patients/**&#10;              filters:&#10;                - StripPrefix=1&#10;                - JwtValidation&#10;&#10;            - id: api-docs-patient-route&#10;              uri: http://${PATIENT_SERVICE_HOST:patient-service}:${PATIENT_SERVICE_PORT:4000}&#10;              predicates:&#10;                - Path=/api-docs/patients&#10;              filters:&#10;                - RewritePath=/api-docs/patients,/v3/api-docs&#10;&#10;            - id: api-docs-auth-route&#10;              uri: http://${AUTH_SERVICE_HOST:auth-service}:${AUTH_SERVICE_PORT:4005}&#10;              predicates:&#10;                - Path=/api-docs/auth&#10;              filters:&#10;                - RewritePath=/api-docs/auth,/v3/api-docs&#10;&#10;server:&#10;  port: 4004" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>
